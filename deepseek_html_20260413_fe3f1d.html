@@ -506,17 +506,18 @@
         reasonListStr = `for ${otherReasons.join(', ').toLowerCase()} and for ${lastReason.toLowerCase()}`;
       }
     } else {
-      reasonListStr = `for everything, I'm deeply sorry my angel`;
+      reasonListStr = `Shob kichu r legya ami onek sorry baby pls mainya jao na amr baccha 😘`;
     }
     
     let promiseText = '';
     if (customPromise) {
-      promiseText = ` And I promise you: "${customPromise}". I'll keep this promise with all my heart.`;
+      promiseText = ` Ami promise kori tumare ami onek happy rakhum tumare : "${customPromise}". And ami ai promise ta shob shomoy rakum .`;
     } else {
       promiseText = ` I promise to learn from my mistakes and cherish you more every single day.`;
     }
     
-    return `My sunshine, I'm sorry ${reasonListStr}. ${promiseText} You are my world, and I'll do anything to see you smile again. Forgive me, please? 🥺❤️`;
+    return `My baccha, im very sorry ${reasonListStr}. ${promiseText} Tumi amr shob kichu tumare legya ami shob korte parum... Kintu tumar smile ta 
+    ls ami dekhte chai abe pls amr baby. Forgive me, please? 🥺❤️`;
   }
 
   // show forgiveness message and also animate
@@ -537,7 +538,7 @@
     // also show a tiny "sorry" effect in console and also update some dynamic text to extra heartfelt
     // optional: change sorry button text temporarily as feedback
     const originalBtnText = sorryBtn.innerHTML;
-    sorryBtn.innerHTML = '<span>💞</span> I LOVE YOU, FORGIVE ME? <span>💞</span>';
+    sorryBtn.innerHTML = '<span>💞</span> I LOVE YOU MY BACCHA 😘 😘, PLS MAAF KOIRA DEO NA AMR BABY 😘😘😘<span>💞</span>';
     setTimeout(() => {
       sorryBtn.innerHTML = originalBtnText;
     }, 1800);
@@ -576,7 +577,7 @@
   sorryMsgDiv.addEventListener('dblclick', () => {
     burstHearts(14);
     const tempMsg = document.createElement('div');
-    tempMsg.innerText = '💕 You are my everything 💕';
+    tempMsg.innerText = '💕 Tumi amr shob go baby💕';
     tempMsg.style.position = 'fixed';
     tempMsg.style.bottom = '30%';
     tempMsg.style.left = '50%';
