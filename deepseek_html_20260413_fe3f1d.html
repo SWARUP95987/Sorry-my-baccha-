@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <title>My Deepest Sorry ❤️</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: linear-gradient(145deg, #fbc2c2 0%, #f7a8a8 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+      padding: 20px;
+    }
+
+    /* main card container */
+    .apology-card {
+      max-width: 480px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(2px);
+      border-radius: 56px;
+      box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.5);
+      overflow: hidden;
+      transition: all 0.3s ease;
+      animation: floatIn 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    @keyframes floatIn {
+      0% {
+        opacity: 0;
+        transform: translateY(40px) scale(0.96);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* header heart section */
+    .heart-header {
+      background: #ff4d6d;
+      padding: 32px 0 20px;
+      text-align: center;
+      border-bottom-left-radius: 40px;
+      border-bottom-right-radius: 40px;
+      position: relative;
+    }
+
+    .heart-icon {
+      font-size: 68px;
+      filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.2));
+      animation: beat 1.2s infinite ease-in-out;
+      display: inline-block;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    .heart-header h2 {
+      color: white;
+      font-size: 1.9rem;
+      letter-spacing: -0.5px;
+      font-weight: 700;
+      margin-top: 8px;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .heart-header p {
+      color: #ffe3e8;
+      font-weight: 500;
+      margin-top: 6px;
+      font-size: 1rem;
+    }
+
+    /* content area */
+    .content {
+      padding: 28px 24px 36px;
+    }
+
+    .sorry-message {
+      background: #fff0f3;
+      border-radius: 42px;
+      padding: 20px 18px;
+      margin-bottom: 28px;
+      border: 1px solid #ffccd5;
+      box-shadow: 0 8px 14px rgba(0, 0, 0, 0.02);
+    }
+
+    .sorry-message p {
+      font-size: 1.32rem;
+      line-height: 1.45;
+      color: #2d2f36;
+      font-weight: 500;
+      text-align: center;
+      word-break: keep-all;
+    }
+
+    .sorry-message .highlight {
+      color: #e63946;
+      font-weight: 800;
+      font-size: 1.45rem;
+    }
+
+    /* reasons slider / interactive list */
+    .reason-section {
+      margin-bottom: 30px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #a52a3e;
+      margin-bottom: 16px;
+      letter-spacing: -0.3px;
+    }
+
+    .reason-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .reason-item {
+      background: white;
+      border-radius: 100px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+      border: 1px solid #ffe0e5;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .reason-item:active {
+      transform: scale(0.98);
+      background: #ffeef2;
+    }
+
+    .reason-emoji {
+      font-size: 28px;
+    }
+
+    .reason-text {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #1e1e2a;
+      flex: 1;
+    }
+
+    .check-mark {
+      font-size: 24px;
+      opacity: 0;
+      transition: 0.2s;
+      color: #38a169;
+    }
+
+    .reason-item.selected .check-mark {
+      opacity: 1;
+    }
+
+    /* apology button and interactive surprise */
+    .action-area {
+      text-align: center;
+      margin: 28px 0 20px;
+    }
+
+    .sorry-btn {
+      background: #ff4d6d;
+      border: none;
+      padding: 18px 28px;
+      width: 100%;
+      border-radius: 60px;
+      font-size: 1.7rem;
+      font-weight: bold;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 12px 18px rgba(255, 77, 109, 0.3);
+      border: 1px solid rgba(255,255,240,0.6);
+    }
+
+    .sorry-btn:active {
+      transform: scale(0.96);
+      box-shadow: 0 5px 12px rgba(255, 77, 109, 0.4);
+    }
+
+    /* dynamic forgiveness message */
+    .forgiveness-box {
+      background: #e9f5e9;
+      border-radius: 36px;
+      padding: 16px 20px;
+      margin-top: 24px;
+      text-align: center;
+      transition: all 0.3s;
+      border-left: 5px solid #2e7d64;
+    }
+
+    .forgiveness-text {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #2c5a47;
+    }
+
+    .hidden-forgiveness {
+      display: none;
+    }
+
+    /* floating hearts animation container */
+    .floating-hearts {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+      overflow: hidden;
+    }
+
+    .heart-particle {
+      position: absolute;
+      font-size: 24px;
+      opacity: 0.8;
+      animation: floatUp 3s ease-out forwards;
+      filter: drop-shadow(0 0 2px pink);
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.6);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(-300px) scale(1.4);
+        opacity: 0;
+      }
+    }
+
+    /* sweet spot for custom text input */
+    .extra-sweet {
+      margin-top: 20px;
+      background: #fef7e0;
+      border-radius: 48px;
+      padding: 12px 18px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .extra-sweet input {
+      flex: 1;
+      border: none;
+      background: white;
+      padding: 12px 18px;
+      border-radius: 60px;
+      font-size: 0.9rem;
+      outline: none;
+      font-family: inherit;
+      border: 1px solid #ffccd5;
+    }
+
+    .extra-sweet button {
+      background: #ffb3c6;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-weight: 600;
+      color: #5e2a36;
+      cursor: pointer;
+    }
+
+    .extra-sweet button:active {
+      background: #ff99ae;
+    }
+
+    footer {
+      font-size: 0.7rem;
+      text-align: center;
+      padding: 16px 20px 20px;
+      color: #b86b7c;
+      border-top: 1px solid #ffd9e0;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .content {
+        padding: 20px 18px 30px;
+      }
+      .sorry-message p {
+        font-size: 1.2rem;
+      }
+      .sorry-btn {
+        font-size: 1.5rem;
+        padding: 14px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="apology-card">
+  <div class="heart-header">
+    <div class="heart-icon">💔➡️❤️</div>
+    <h2>I'm truly sorry</h2>
+    <p>for every tear & every disappointment</p>
+  </div>
+
+  <div class="content">
+    <!-- main sorry text -->
+    <div class="sorry-message">
+      <p>My love, <span class="highlight">I messed up.</span><br> 
+      You mean the world to me, and seeing you upset breaks me.<br>
+      <strong>I'm sorry.</strong> 💌</p>
+    </div>
+
+    <!-- interactive reasons to say sorry (choose what went wrong) -->
+    <div class="reason-section">
+      <div class="section-title">
+        <span>😔💬</span> <span>What I want to say sorry for...</span>
+      </div>
+      <div class="reason-cards" id="reasonList">
+        <!-- reasons dynamically with check interaction -->
+        <div class="reason-item" data-reason="for being careless with your feelings">
+          <span class="reason-emoji">🥺</span>
+          <span class="reason-text">Being careless with your feelings</span>
+          <span class="check-mark">✓</span>
+        </div>
+        <div class="reason-item" data-reason="for not listening when it mattered">
+          <span class="reason-emoji">👂❌</span>
+          <span class="reason-text">Not listening when it mattered</span>
+          <span class="check-mark">✓</span>
+        </div>
+        <div class="reason-item" data-reason="for making you feel unloved">
+          <span class="reason-emoji">💔</span>
+          <span class="reason-text">Making you feel unloved</span>
+          <span class="check-mark">✓</span>
+        </div>
+        <div class="reason-item" data-reason="for my stupid ego">
+          <span class="reason-emoji">😤</span>
+          <span class="reason-text">My stupid ego</span>
+          <span class="check-mark">✓</span>
+        </div>
+        <div class="reason-item" data-reason="for hurting the sweetest heart">
+          <span class="reason-emoji">🍯💔</span>
+          <span class="reason-text">Hurting the sweetest heart</span>
+          <span class="check-mark">✓</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOLD SORRY BUTTON + SURPRISE -->
+    <div class="action-area">
+      <button class="sorry-btn" id="bigSorryBtn">
+        <span>🌸</span> SAY SORRY FROM MY HEART <span>🌸</span>
+      </button>
+    </div>
+
+    <!-- forgiveness dynamic message box (will appear when she clicks sorry) -->
+    <div id="forgivenessContainer" class="forgiveness-box hidden-forgiveness">
+      <div class="forgiveness-text" id="dynamicForgivenessMsg"></div>
+    </div>
+
+    <!-- personal touch: add custom promise or sweet note -->
+    <div class="extra-sweet">
+      <input type="text" id="sweetPromiseInput" placeholder="Write your personal promise... e.g., 'I'll surprise you with coffee every morning'">
+      <button id="addPromiseBtn">✨ Add promise ✨</button>
+    </div>
+    <div id="promiseDisplay" style="margin-top: 12px; font-size: 0.85rem; text-align: center; color: #b13e55; font-style: italic;"></div>
+  </div>
+  <footer>
+    ❤️ Every click sends a little heart to you — I will make it right, my love ❤️
+  </footer>
+</div>
+
+<!-- floating hearts canvas -->
+<div class="floating-hearts" id="floatingHeartsContainer"></div>
+
+<script>
+  // ----- interactive reason selection (multiselect style but we keep selected state)
+  const reasonItems = document.querySelectorAll('.reason-item');
+  let selectedReasons = new Set();  // store texts of selected reasons
+
+  // helper to update selection UI
+  function updateReasonSelection() {
+    reasonItems.forEach(item => {
+      const reasonTextElem = item.querySelector('.reason-text');
+      const reasonVal = reasonTextElem.innerText;
+      if (selectedReasons.has(reasonVal)) {
+        item.classList.add('selected');
+      } else {
+        item.classList.remove('selected');
+      }
+    });
+  }
+
+  // add click toggles for reasons
+  reasonItems.forEach(item => {
+    const reasonTextElem = item.querySelector('.reason-text');
+    const reasonVal = reasonTextElem.innerText;
+    item.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (selectedReasons.has(reasonVal)) {
+        selectedReasons.delete(reasonVal);
+      } else {
+        selectedReasons.add(reasonVal);
+      }
+      updateReasonSelection();
+      // also trigger a little haptic-like (no actual haptic but a mini pulse)
+      item.style.transform = 'scale(0.98)';
+      setTimeout(() => { item.style.transform = ''; }, 120);
+    });
+  });
+
+  // floating hearts effect (fun visual sorry sprinkles)
+  function createFloatingHeart() {
+    const container = document.getElementById('floatingHeartsContainer');
+    const heart = document.createElement('div');
+    heart.classList.add('heart-particle');
+    const heartSymbols = ['❤️', '💖', '💗', '💓', '💕', '🌸', '🌹', '😢❤️', '🥺'];
+    heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+    const size = Math.floor(Math.random() * 24) + 18; // 18px to 42px
+    heart.style.fontSize = size + 'px';
+    heart.style.left = Math.random() * 100 + '%';
+    heart.style.bottom = '-20px';
+    heart.style.animationDuration = Math.random() * 1.5 + 2.2 + 's';
+    heart.style.opacity = Math.random() * 0.6 + 0.5;
+    container.appendChild(heart);
+    setTimeout(() => {
+      heart.remove();
+    }, 3000);
+  }
+
+  // burst hearts function (multiple hearts)
+  function burstHearts(count = 12) {
+    for (let i = 0; i < count; i++) {
+      setTimeout(() => {
+        createFloatingHeart();
+      }, i * 70);
+    }
+  }
+
+  // main apology action: when she clicks sorry button with selected reasons and custom note
+  const sorryBtn = document.getElementById('bigSorryBtn');
+  const forgivenessContainer = document.getElementById('forgivenessContainer');
+  const dynamicMsgSpan = document.getElementById('dynamicForgivenessMsg');
+
+  // promise addition logic
+  const addPromiseBtn = document.getElementById('addPromiseBtn');
+  const sweetInput = document.getElementById('sweetPromiseInput');
+  const promiseDisplayDiv = document.getElementById('promiseDisplay');
+  let customPromise = '';
+
+  addPromiseBtn.addEventListener('click', () => {
+    const val = sweetInput.value.trim();
+    if (val !== '') {
+      customPromise = val;
+      promiseDisplayDiv.innerHTML = `💌 You promised: "${customPromise}" — I'll never forget. 💌`;
+      sweetInput.value = '';
+      // add floating heart for promise
+      createFloatingHeart();
+    } else {
+      promiseDisplayDiv.innerHTML = `🌸 Write a sweet promise, my love 🌸`;
+      setTimeout(() => {
+        if (promiseDisplayDiv.innerHTML === `🌸 Write a sweet promise, my love 🌸`) {
+          promiseDisplayDiv.innerHTML = '';
+        }
+      }, 2000);
+    }
+  });
+
+  // build apology message dynamically
+  function buildApologyMessage() {
+    let reasonListStr = '';
+    if (selectedReasons.size > 0) {
+      const reasonsArray = Array.from(selectedReasons);
+      if (reasonsArray.length === 1) {
+        reasonListStr = `for ${reasonsArray[0].toLowerCase()}`;
+      } else {
+        const lastReason = reasonsArray[reasonsArray.length - 1];
+        const otherReasons = reasonsArray.slice(0, -1);
+        reasonListStr = `for ${otherReasons.join(', ').toLowerCase()} and for ${lastReason.toLowerCase()}`;
+      }
+    } else {
+      reasonListStr = `for everything, I'm deeply sorry my angel`;
+    }
+    
+    let promiseText = '';
+    if (customPromise) {
+      promiseText = ` And I promise you: "${customPromise}". I'll keep this promise with all my heart.`;
+    } else {
+      promiseText = ` I promise to learn from my mistakes and cherish you more every single day.`;
+    }
+    
+    return `My sunshine, I'm sorry ${reasonListStr}. ${promiseText} You are my world, and I'll do anything to see you smile again. Forgive me, please? 🥺❤️`;
+  }
+
+  // show forgiveness message and also animate
+  sorryBtn.addEventListener('click', () => {
+    // generate message
+    const finalMessage = buildApologyMessage();
+    dynamicMsgSpan.innerHTML = finalMessage;
+    forgivenessContainer.classList.remove('hidden-forgiveness');
+    // additional nice animation
+    forgivenessContainer.style.transform = 'scale(0.98)';
+    setTimeout(() => {
+      forgivenessContainer.style.transform = 'scale(1)';
+    }, 120);
+    
+    // burst hearts with intensity
+    burstHearts(20);
+    
+    // also show a tiny "sorry" effect in console and also update some dynamic text to extra heartfelt
+    // optional: change sorry button text temporarily as feedback
+    const originalBtnText = sorryBtn.innerHTML;
+    sorryBtn.innerHTML = '<span>💞</span> I LOVE YOU, FORGIVE ME? <span>💞</span>';
+    setTimeout(() => {
+      sorryBtn.innerHTML = originalBtnText;
+    }, 1800);
+    
+    // Also if there's no reason selected, we auto scroll to forgiveness but it's fine
+    // for extra magic: Create a lovely message in title? No needed.
+    
+    // Playful vibration effect if supported (optional tiny)
+    if (window.navigator && window.navigator.vibrate) {
+      window.navigator.vibrate(100);
+    }
+  });
+  
+  // initial setup: no default selection but we can add two small preselected reasons? 
+  // to make it feel personalized but not forced: we select nothing at start.
+  // but if we want to show that she can choose, good.
+  // also additional double-tap for extra love? we will add a longpress like interactive effect on card.
+  
+  // for bonus: create a little heart every 5 seconds while page open? Not needed, but good vibe.
+  setInterval(() => {
+    // gentle occasional hearts only if not too many? but nice
+    if (document.getElementById('floatingHeartsContainer').children.length < 25) {
+      createFloatingHeart();
+    }
+  }, 8000);
+  
+  // also when any reason item clicked, we also show subtle heart.
+  reasonItems.forEach(item => {
+    item.addEventListener('click', () => {
+      createFloatingHeart();
+    });
+  });
+  
+  // add a special touch: if the user double taps the main sorry message, extra burst
+  const sorryMsgDiv = document.querySelector('.sorry-message');
+  sorryMsgDiv.addEventListener('dblclick', () => {
+    burstHearts(14);
+    const tempMsg = document.createElement('div');
+    tempMsg.innerText = '💕 You are my everything 💕';
+    tempMsg.style.position = 'fixed';
+    tempMsg.style.bottom = '30%';
+    tempMsg.style.left = '50%';
+    tempMsg.style.transform = 'translateX(-50%)';
+    tempMsg.style.backgroundColor = '#ffd9e2';
+    tempMsg.style.padding = '12px 24px';
+    tempMsg.style.borderRadius = '40px';
+    tempMsg.style.fontWeight = 'bold';
+    tempMsg.style.color = '#c72a48';
+    tempMsg.style.zIndex = '1000';
+    tempMsg.style.fontSize = '1.1rem';
+    tempMsg.style.boxShadow = '0 8px 20px rgba(0,0,0,0.1)';
+    document.body.appendChild(tempMsg);
+    setTimeout(() => tempMsg.remove(), 1500);
+  });
+  
+  // add initial small hint that the reasons are selectable
+  setTimeout(() => {
+    const hint = document.createElement('div');
+    hint.innerText = '✨ Tap on any reason to apologize for it ✨';
+    hint.style.fontSize = '0.7rem';
+    hint.style.marginTop = '8px';
+    hint.style.textAlign = 'center';
+    hint.style.color = '#c96b7e';
+    const reasonSect = document.querySelector('.reason-section');
+    reasonSect.appendChild(hint);
+    setTimeout(() => hint.remove(), 4000);
+  }, 1000);
+  
+  // prefill a cute placeholder promise example for demo (doesn't auto set)
+  sweetInput.placeholder = "e.g., I'll always listen & hug you daily";
+  
+  // additionally, if she clicks forgiveness box we also add heart
+  forgivenessContainer.addEventListener('click', () => {
+    burstHearts(8);
+  });
+  
+  // also load some random reasons for interactive readiness
+  console.log("💖 This sorry website is made with real feelings — say sorry the different way 💖");
+  
+  // small extra: make the whole card wiggle a bit on load to draw attention
+  const card = document.querySelector('.apology-card');
+  card.style.animation = 'floatIn 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1)';
+  
+  // to ensure mobile tap feels great, add active style
+  const allBtns = document.querySelectorAll('button, .reason-item');
+  allBtns.forEach(btn => {
+    btn.addEventListener('touchstart', function(e) {
+      this.style.opacity = '0.8';
+    }, {passive: true});
+    btn.addEventListener('touchend', function() {
+      this.style.opacity = '1';
+    });
+  });
+  
+  // background decorative spark: ensure no overflow issues
+  window.addEventListener('load', () => {
+    // a gentle start with few hearts
+    for(let i=0;i<5;i++) setTimeout(()=> createFloatingHeart(), i*200);
+  });
+</script>
+</body>
+</html>
